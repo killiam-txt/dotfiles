@@ -119,6 +119,7 @@ in {
           vrr = 1,
           focus_on_activate = true,
         },
+        render = { cm_auto_hdr = 0 },
         cursor = { no_hardware_cursors = true },
       })
 
