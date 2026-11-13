@@ -30,7 +30,9 @@
   '';
 
   screenshotScript = pkgs.writeShellScriptBin "screenshot-area" ''
-    ${pkgs.grim}/bin/grim -g "$(${pkgs.slurp}/bin/slurp)" - | tee /home/killiam/Pictures/Screenshots/$(date +%s).png | ${pkgs.wl-clipboard}/bin/wl-copy -t image/png
+    area="$(${pkgs.slurp}/bin/slurp)" || exit 0
+    sleep 0.3
+    ${pkgs.grim}/bin/grim -g "$area" - | tee /home/killiam/Pictures/Screenshots/$(date +%s).png | ${pkgs.wl-clipboard}/bin/wl-copy -t image/png
   '';
 
   cliphistScript = pkgs.writeShellScriptBin "cliphist-pick" ''
