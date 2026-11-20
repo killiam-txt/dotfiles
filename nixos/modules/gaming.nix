@@ -7,6 +7,7 @@
     dedicatedServer.openFirewall = true;
     extraCompatPackages = with pkgs; [
       proton-ge-bin
+      dwproton-bin
     ];
     extraPackages = with pkgs; [
       xdg-utils
@@ -14,7 +15,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    protonup-qt
     protonplus
     heroic
     mangohud
