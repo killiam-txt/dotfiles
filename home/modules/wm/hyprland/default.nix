@@ -1,4 +1,4 @@
-{pkgs, lib, ...}: let
+{pkgs, lib, inputs, ...}: let
   wallpaperScript = pkgs.writeShellScriptBin "hypr-random-wallpaper" ''
     pkill -f swaybg 2>/dev/null || true
     walp=$(find "$HOME/wallpapers" -type f \( -iname "*.jpg" -o -iname "*.png" \) | shuf -n 1)
@@ -51,6 +51,8 @@ in {
 
   wayland.windowManager.hyprland = {
     enable = true;
+    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+    portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
     configType = "lua";
 
     extraConfig = ''

@@ -62,7 +62,7 @@
                 ./home/home.nix
                 spicetify-nix.homeManagerModules.spicetify
                 nixvim.homeModules.nixvim
-                hyprland.homeManagerModules.default
+                # hyprland.homeManagerModules.default
               ];
             };
             home-manager.backupFileExtension = "hm-backup";
